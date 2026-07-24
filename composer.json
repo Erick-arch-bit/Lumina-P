@@ -1,0 +1,22 @@
+{
+    "name": "lumina/framework",
+    "description": "Ultra-light PHP microframework with HTMX integration and Auto-Routing",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Lumina\\": "src/",
+            "App\\": "app/"
+        },
+        "files": [
+            "src/Helpers/functions.php"
+        ]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

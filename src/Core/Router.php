@@ -154,6 +154,16 @@ class Router
         return $this->routes;
     }
 
+    public function hasRoute(string $method, string $path): bool
+    {
+        foreach ($this->routes as $route) {
+            if ($route['method'] === $method && $route['path'] === $path) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private function addRoute(string $method, string $path, mixed $handler): self
     {
         $prefix = '';
@@ -389,6 +399,8 @@ class Router
         return $response
             ->withHeader('Allow', 'GET, POST, PUT, PATCH, DELETE, OPTIONS')
             ->withHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS')
-            ->withHeader('Access-Control-Allow-Headers', 'Content-Type, HX-Request, HX-Trigger, HX-Target, HX-Current-URL');
+            ->withHeader('Access-Control-Allow-Headers', 'Content-Type, HX-Request, HX-Trigger, HX-Trigger-Name, HX-Target, HX-Current-URL, HX-Prompt, HX-Boosted')
+            ->withHeader('Access-Control-Allow-Origin', '*')
+            ->withHeader('Access-Control-Max-Age', '86400');
     }
 }

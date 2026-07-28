@@ -46,20 +46,8 @@ abstract class Controller
         return $this->response->back();
     }
 
-    protected function htmxResponse(?string $trigger = null, ?string $retarget = null, ?string $reselect = null, ?string $swap = null, ?string $pushUrl = null, ?string $redirect = null, ?string $refresh = null, ?array $triggerArray = null): Response
+    protected function htmxResponse(): Response
     {
-        $headers = $this->htmx->responseHeaders(
-            trigger: $trigger,
-            retarget: $retarget,
-            reselect: $reselect,
-            swap: $swap,
-            pushUrl: $pushUrl,
-            redirect: $redirect,
-            refresh: $refresh,
-            triggerArray: $triggerArray
-        );
-
-        $this->response->withHeaders($headers);
         return $this->response;
     }
 
@@ -70,20 +58,17 @@ abstract class Controller
 
     protected function htmxRedirect(string $url): Response
     {
-        return $this->htmxResponse(redirect: $url);
+        return $this->response->withHeaders($this->htmx->redirect($url));
     }
 
     protected function htmxRefresh(): Response
     {
-        return $this->htmxResponse(refresh: 'true');
+        return $this->response->withHeaders($this->htmx->refresh());
     }
 
     protected function htmxTrigger(string $event, mixed $detail = null): Response
     {
-        if ($detail === null) {
-            return $this->htmxResponse(trigger: $event);
-        }
-        return $this->htmxResponse(triggerArray: [$event => $detail]);
+        return $this->response->withHeaders($this->htmx->triggerEvent($event, $detail));
     }
 
     protected function notFound(string $message = 'Not found'): Response

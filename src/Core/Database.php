@@ -147,6 +147,11 @@ class Database
         return new QueryBuilder($this, $table);
     }
 
+    public function exec(string $sql): int
+    {
+        return $this->pdo()->exec($sql);
+    }
+
     public function raw(string $expression): string
     {
         return $expression;

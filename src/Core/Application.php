@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Lumina\Core;
 
 use Closure;
+use Lumina\Core\Cache\FileCache;
+use Lumina\Logging\Logger;
+use Lumina\Queue\SimpleQueue;
 
 class Application
 {
@@ -18,6 +21,9 @@ class Application
     public Htmx $htmx;
     public Database $db;
     public ErrorHandler $errorHandler;
+    public FileCache $cache;
+    public Logger $logger;
+    public SimpleQueue $queue;
     private bool $booted = false;
 
     public function __construct(string $configPath = null)
@@ -54,6 +60,13 @@ class Application
         $this->router
             ->addControllerDir($this->path('app/Controllers'))
             ->autoRoute();
+
+        if (!$this->router->hasRoute('GET', '/')) {
+            $this->router->get('/', function () {
+                $content = $this->view->render('welcome');
+                return $this->response->withContent($content);
+            });
+        }
     }
 
     public function run(): void
@@ -164,6 +177,21 @@ class Application
             $debug = $this->isDebug();
             $this->errorHandler = new ErrorHandler($debug, $this->view ?? null);
             return $this->errorHandler;
+        });
+
+        $this->container->singleton(FileCache::class, function () {
+            $this->cache = new FileCache();
+            return $this->cache;
+        });
+
+        $this->container->singleton(Logger::class, function () {
+            $this->logger = new Logger();
+            return $this->logger;
+        });
+
+        $this->container->singleton(SimpleQueue::class, function () {
+            $this->queue = new SimpleQueue();
+            return $this->queue;
         });
     }
 

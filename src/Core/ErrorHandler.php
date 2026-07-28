@@ -102,19 +102,19 @@ class ErrorHandler
 <meta charset="UTF-8">
 <title>Error - {$class}</title>
 <style>
-    * {{ margin:0; padding:0; box-sizing:border-box; }}
-    body {{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f8f9fa; color:#333; padding:20px; }}
-    .container {{ max-width:900px; margin:0 auto; }}
-    .header {{ background:#e74c3c; color:#fff; padding:20px; border-radius:8px 8px 0 0; }}
-    .header h1 {{ font-size:24px; }}
-    .header .class {{ font-size:14px; opacity:0.9; margin-top:5px; }}
-    .body {{ background:#fff; padding:20px; border-radius:0 0 8px 8px; box-shadow:0 2px 4px rgba(0,0,0,0.1); }}
-    .body p {{ margin-bottom:10px; }}
-    .body .label {{ font-weight:600; color:#555; }}
-    .body .value {{ color:#e74c3c; }}
-    .trace {{ margin-top:20px; }}
-    .trace h3 {{ margin-bottom:10px; color:#555; }}
-    .trace pre {{ background:#f4f4f4; padding:15px; border-radius:4px; font-size:13px; overflow-x:auto; }}
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f8f9fa; color:#333; padding:20px; }
+    .container { max-width:900px; margin:0 auto; }
+    .header { background:#e74c3c; color:#fff; padding:20px; border-radius:8px 8px 0 0; }
+    .header h1 { font-size:24px; }
+    .header .class { font-size:14px; opacity:0.9; margin-top:5px; }
+    .body { background:#fff; padding:20px; border-radius:0 0 8px 8px; box-shadow:0 2px 4px rgba(0,0,0,0.1); }
+    .body p { margin-bottom:10px; }
+    .body .label { font-weight:600; color:#555; }
+    .body .value { color:#e74c3c; }
+    .trace { margin-top:20px; }
+    .trace h3 { margin-bottom:10px; color:#555; }
+    .trace pre { background:#f4f4f4; padding:15px; border-radius:4px; font-size:13px; overflow-x:auto; }
 </style>
 </head>
 <body>
@@ -160,16 +160,17 @@ HTML;
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{$code} - {$message}</title>
 <style>
-    * {{ margin:0; padding:0; box-sizing:border-box; }}
-    body {{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f8f9fa; color:#333; display:flex; align-items:center; justify-content:center; height:100vh; }}
-    .container {{ text-align:center; }}
-    .code {{ font-size:120px; font-weight:700; color:#e74c3c; line-height:1; }}
-    .message {{ font-size:24px; margin:20px 0; color:#555; }}
-    .description {{ color:#888; margin-bottom:30px; }}
-    a {{ color:#3498db; text-decoration:none; }}
-    a:hover {{ text-decoration:underline; }}
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#f8f9fa; color:#333; display:flex; align-items:center; justify-content:center; height:100vh; }
+    .container { text-align:center; }
+    .code { font-size:120px; font-weight:700; color:#e74c3c; line-height:1; }
+    .message { font-size:24px; margin:20px 0; color:#555; }
+    .description { color:#888; margin-bottom:30px; }
+    a { color:#3498db; text-decoration:none; font-size:16px; }
+    a:hover { text-decoration:underline; }
 </style>
 </head>
 <body>

@@ -71,3 +71,38 @@ if (!function_exists('response')) {
         return new \Lumina\Core\Response($content, $status, $headers);
     }
 }
+
+if (!function_exists('cache')) {
+    function cache(): \Lumina\Core\Cache\FileCache
+    {
+        return app(\Lumina\Core\Cache\FileCache::class);
+    }
+}
+
+if (!function_exists('logger')) {
+    function logger(): \Lumina\Logging\Logger
+    {
+        return app(\Lumina\Logging\Logger::class);
+    }
+}
+
+if (!function_exists('queue')) {
+    function queue(): \Lumina\Queue\SimpleQueue
+    {
+        return app(\Lumina\Queue\SimpleQueue::class);
+    }
+}
+
+if (!function_exists('validator')) {
+    function validator(): \Lumina\Core\Validation\Validator
+    {
+        return new \Lumina\Core\Validation\Validator(app(\Lumina\Core\Database::class));
+    }
+}
+
+if (!function_exists('mail_to')) {
+    function mail_to(): \Lumina\Mail\SimpleMailer
+    {
+        return new \Lumina\Mail\SimpleMailer();
+    }
+}

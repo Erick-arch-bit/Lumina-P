@@ -253,7 +253,7 @@ PHP;
             2 => STDERR,
         ];
 
-        $proc = proc_open("php -S {$host} -t {$this->basePath}/public", $descriptors, $pipes);
+        $proc = proc_open("php -S {$host} -t {$this->basePath}/public {$this->basePath}/public/index.php", $descriptors, $pipes);
         if ($proc) {
             proc_close($proc);
         }
